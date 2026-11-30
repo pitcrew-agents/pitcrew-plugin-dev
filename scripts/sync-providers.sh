@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Copy the top-level skills/ (the single source of truth) into each provider bundle.
-# Each provider keeps a committed copy because marketplaces can install straight from
-# that provider's folder on GitHub.
+# Copy the top-level skills/ (the single source of truth) into each provider bundle
+# (claude, microsoft, openai). Each provider keeps a committed copy because marketplaces
+# install straight from that provider's folder on GitHub. Edit skills/ only, then run this.
 # Usage: scripts/sync-providers.sh             every provider under providers/
 #        scripts/sync-providers.sh microsoft   only the named providers
 set -euo pipefail

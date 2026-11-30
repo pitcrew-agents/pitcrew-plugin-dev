@@ -95,13 +95,26 @@ PitCrew is purpose-built for regulated workflows. Documents you process through 
 
 This repo is the **dev build** of the plugin (`PitCrew MCP Dev`, pointing at `mcp.dev.gopitcrew.com`). It's a GitHub fork of the production repo (`pitcrew-agents/pitcrew-plugin`). Day-to-day work and product-team testing happens here. Shipping a verified change means opening a pull request from this fork into the production repo.
 
-The three files below carry the dev-vs-prod configuration and intentionally differ between the two repos:
+Layout:
 
-- `.mcp.json`
-- `.claude-plugin/plugin.json`
+- `skills/` is the single source of truth for skills. Edit it, then run `scripts/sync-providers.sh` to copy it into every provider folder.
+- `providers/claude/` is the Claude plugin (`.claude-plugin/plugin.json`, `.mcp.json`, `agents/`, icons).
+- `providers/openai/` is the ChatGPT plugin (`plugin.json`, `mcp.json`, `assets/`).
+- `providers/microsoft/` is the Microsoft 365 Copilot app (`manifest.json`, icons).
+- `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` are the Claude and OpenAI marketplaces; each points at its provider folder.
+
+The files below carry the dev-vs-prod configuration and intentionally differ between the two repos:
+
+- `providers/claude/.mcp.json`
+- `providers/claude/.claude-plugin/plugin.json`
 - `.claude-plugin/marketplace.json`
+- `.agents/plugins/marketplace.json`
+- `providers/openai/mcp.json`
+- `providers/openai/plugin.json`
 
-These files are the dev-side source of truth and should not be modified here except as a deliberate dev configuration change. When reviewing a dev → prod PR, the production repo keeps its own values for those three files.
+These files are the dev-side source of truth and should not be modified here except as a deliberate dev configuration change. When reviewing a dev → prod PR, the production repo keeps its own values for those files.
+
+`providers/microsoft/manifest.json` also carries dev values (app id, name, connector), but it merges normally so that skill list changes reach prod. After a merge, check that prod's app id, name and connector URL are unchanged.
 
 Both the prod and dev builds can be installed side-by-side in Claude Code and Claude Desktop under different plugin names.
 

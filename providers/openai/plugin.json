@@ -48,7 +48,7 @@
       },
       "onboardingSkill": "./skills/orchestrator/SKILL.md",
       "publication": {
-        "release_notes": "Initial dev build with 10 skills and a 33-tool MCP server covering agent build, run, collections, validation, policies, and triggers.",
+        "release_notes": "Workflow tools are now found through the PitCrew MCP catalog instead of a bundled tools folder, so the plugin is much smaller. Adds Salesforce and PDF mapping for forms, and the agent input form now starts runs from a button.",
         "countries": []
       },
       "review": {
@@ -61,9 +61,9 @@
               "expected_behavior": "Plugin fetches the user's PitCrew agents and displays them as a numbered list showing agent name and status (published or draft)."
             },
             {
-              "description": "User describes a compliance workflow they want to automate. The plugin uses local skills and the tools/ catalog to plan and build the agent spec, then asks for approval before publishing.",
+              "description": "User describes a compliance workflow they want to automate. The plugin uses its skills and the PitCrew MCP workflow tool catalog to plan and build the agent spec, then asks for approval before publishing.",
               "prompt": "Build an agent that summarises Form ADV filings given a CRD number",
-              "tools_triggered": "list_toolkits",
+              "tools_triggered": "list_workflow_tools, get_workflow_tool_schema",
               "expected_behavior": "Plugin produces a plan for a Form ADV Summariser agent with tasks such as retrieving Parts 1 and 2, extracting disclosures, identifying risks, and generating a report. Shows a link to review the full spec and asks the user to approve and provide a CRD number."
             },
             {

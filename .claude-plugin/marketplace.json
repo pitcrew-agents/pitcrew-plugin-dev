@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "pitcrew-dev",
-      "source": "./",
+      "source": "./providers/claude",
       "description": "Build and run AI compliance agents by chatting (dev build, points at mcp.dev.gopitcrew.com)."
     }
   ]

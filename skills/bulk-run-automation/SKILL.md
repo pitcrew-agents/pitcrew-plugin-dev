@@ -192,9 +192,9 @@ The config decides which inputs are iterate vs shared; the iterate source
 decides how iterate values arrive. Shared values need to be collected
 explicitly before calling `start_bulk_run`:
 
-- Shared text field → user provides a single value; pass in `shared_texts`.
-- Shared file field → user uploads once; pass bytes in `shared_files`
-  (one 10 MB cap, inline). If the shared file is large or already in S3,
+- Shared text field → user provides a single value; send it in `shared_texts`.
+- Shared file field → user uploads the file once; send its contents in
+  `shared_files` (one 10 MB cap, inline). If the shared file is large or already in S3,
   create a dedicated single-item config instead (not supported in v1 via
   staging for shared files).
 

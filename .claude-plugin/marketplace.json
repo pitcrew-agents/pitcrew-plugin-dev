@@ -9,7 +9,7 @@
     {
       "name": "pitcrew-dev",
       "source": "./providers/claude",
-      "description": "Build and run AI compliance agents by chatting (dev build, points at mcp.dev.gopitcrew.com)."
+      "description": "Build and run AI agents by chatting (dev build, points at mcp.dev.gopitcrew.com)."
     }
   ]
 }

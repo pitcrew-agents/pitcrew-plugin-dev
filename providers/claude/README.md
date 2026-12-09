@@ -1,6 +1,6 @@
 # PitCrew
 
-**Build and run AI compliance agents by chatting.** Describe an agent in plain English, review the plan, and PitCrew publishes it to your workspace and runs it on your documents, without leaving the conversation.
+**Build and run AI agents by chatting.** Describe an agent in plain English, review the plan, and PitCrew publishes it to your workspace and runs it on your documents, without leaving the conversation.
 
 Built for compliance teams, financial advisors, and operations teams who want to automate repeatable document work without hand-building workflows.
 

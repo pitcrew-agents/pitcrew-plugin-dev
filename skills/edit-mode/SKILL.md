@@ -23,7 +23,7 @@ granular tools. You validate, test, and get user approval before finalising.
 
 1. Read state.plan (intent + tools[])
    If a file summary exists earlier in the conversation, use it to inform input_schema and mappings
-   Read tool schemas: get_workflow_tool_schema(name) for each tool in state.plan.tools
+   Read tool schemas: get_workflow_tool_schema(name) for each tool in state.plan["tools"]
 
 2. Build agent using granular tools:
    update_board → update_input_schema

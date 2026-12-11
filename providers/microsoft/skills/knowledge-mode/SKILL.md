@@ -27,8 +27,8 @@ return it in your completion payload — the orchestrator merges it into the age
 1. Read the agent_spec JSON from the dispatch prompt the orchestrator passed you.
 
 2. Understand what the agent does from:
-   - agent.name and agent.description
-   - agent.input_schema (what users provide per run)
+   - the agent's `name` and `description`
+   - the agent's `input_schema` (what users provide per run)
    - agent.swimlanes[].tasks[] (tool names, task types, instructions)
 
 3. Generate the three knowledge sections below.
@@ -53,7 +53,7 @@ Each example shows a real run of this specific agent.
 ```
 
 **Rules:**
-- `input` must only contain fields from `agent.input_schema.properties` — exactly the fields the user fills in at run time
+- `input` must only contain fields from the agent's `input_schema["properties"]` — exactly the fields the user fills in at run time
 - For file fields (`format: "file"`): use realistic filenames, e.g. `"Q3_client_statement.pdf"`
 - For text fields: use realistic values, e.g. a firm's real-looking team mailbox, not a generic placeholder address
 - `expected_output` should describe the actual artifact (e.g. "A PDF compliance report flagging 2 violations") not a vague summary

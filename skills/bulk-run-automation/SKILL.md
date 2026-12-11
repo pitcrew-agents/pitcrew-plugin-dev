@@ -57,7 +57,7 @@ text mode.
 1. **Identify the agent.** If the user didn't name one, call `list_agents`
    and pick with them. Capture `agent_id`.
 2. **Fetch the agent's schema.** Call `get_agent(agent_id)` and read
-   `input_schema.properties` + `input_schema.required`. You need the exact
+   `input_schema["properties"]` + `input_schema["required"]`. You need the exact
    field names and types (text vs file) for every subsequent step.
 3. **Find or create a config.** Call `list_bulk_run_configs(agent_id)`. If a
    saved config matches the user's intent, reuse its `config_id`. Otherwise
@@ -77,18 +77,18 @@ text mode.
    estimated cost scale ("this will produce N child runs"). Wait for yes.
    A bulk run is expensive and hard to stop cleanly, confirmation is not
    optional.
-8. **Start.** Call `start_bulk_run`. Capture the returned `bulk_run.id`.
+8. **Start.** Call `start_bulk_run`. Capture the `id` of the returned `bulk_run`.
 9. **Poll.** Loop `get_bulk_run_status(bulk_run_id)` at a sensible cadence
    (see "Polling" below), summarising progress. Stop polling once every
    item is in a terminal state.
-10. **Report.** Give the user a summary: completed, failed, cancelled; link
+10. **Report.** Give the user a summary: completed, failed, cancelled; point
     them to the agent's runs list; and if any items failed, suggest how to
     drill in with `get_bulk_run(bulk_run_id)`.
 
 ## Config design
 
 A config is just `{name, field_configs: [{field_name, role, source_type}]}`.
-Build it from the agent's `input_schema.properties`:
+Build it from the agent's `input_schema["properties"]`:
 
 - Required file field the user wants to iterate over → `role: iterate`,
   `source_type: local | s3 | gdrive` based on where the files live.

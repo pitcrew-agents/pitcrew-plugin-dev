@@ -157,7 +157,7 @@ from your own prior turns and carry them forward in the next worker dispatch.
 
    Step B — Decide: direct run vs form.
 
-     Read the agent's `input_schema.properties`. For each required property,
+     Read the agent's `input_schema["properties"]`. For each required property,
      check whether you already have a usable value from the conversation
      (the user mentioned it directly, OR it can be sourced from a collection
      document the user referred to).

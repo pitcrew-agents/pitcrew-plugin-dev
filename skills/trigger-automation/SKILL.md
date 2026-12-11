@@ -38,7 +38,7 @@ Pick the right one based on how the user wants the agent to fire.
 ## Core workflow
 
 1. **Identify the target agent.** If the user didn't name an exact agent, call `list_agents` and have the user pick. Capture the `agent_id`.
-2. **Fetch the agent's schema.** Call `get_agent(agent_id)` and read `input_schema.properties` + `input_schema.required`. You need this for every trigger type to know what the agent expects as inputs. For start_bulk / after_bulk, also read `state_schema` and the swimlane task `output_mapping` entries to know which `$.state.*` and `$.bulk_run.*` paths are valid.
+2. **Fetch the agent's schema.** Call `get_agent(agent_id)` and read `input_schema["properties"]` + `input_schema["required"]`. You need this for every trigger type to know what the agent expects as inputs. For start_bulk / after_bulk, also read `state_schema` and the swimlane task `output_mapping` entries to know which `$.state.*` and `$.bulk_run.*` paths are valid.
 3. **Pre-flight based on trigger type** (see the per-type sections below).
 4. **Resolve the mapping.** See the "Mapping agent inputs" section — auto-map what you can, ask for the rest.
 5. **Check existing triggers.** Call `list_agent_triggers` on the agent. If a similar trigger already exists, tell the user and ask whether to replace it or create another, the backend allows duplicates, so don't rely on it to deduplicate.
@@ -92,7 +92,7 @@ Every trigger type needs a `payload_mapping` (or `iterate`, for start_bulk) that
 
 ### Event-trigger mapping (dot notation) — the common gotcha
 
-The backend `_apply_payload_mapping` + `_extract_value` in `kanban_trigger_service.py` parse the path with dot notation and bracket indexes, NOT JSONPath. Supported forms:
+The backend `_apply_payload_mapping` + `_extract_value` in the trigger service parse the path with dot notation and bracket indexes, NOT JSONPath. Supported forms:
 
 | Form | Example | Resolves to |
 |---|---|---|
@@ -104,11 +104,11 @@ The backend `_apply_payload_mapping` + `_extract_value` in `kanban_trigger_servi
 
 Anything that starts with `$.` is treated as a literal key name, won't match, and the field is silently dropped. Do not use `$.payload.`, `$.`, or `[*]` in event `payload_mapping`.
 
-The webhook payload the server maps against is already the inner object described by the trigger's `payload_schema` (the Composio envelope is unwrapped before mapping). So the top-level keys in `payload_schema.properties` are what you reference directly.
+The webhook payload the server maps against is already the inner object described by the trigger's `payload_schema` (the Composio envelope is unwrapped before mapping). So the top-level keys in `payload_schema["properties"]` are what you reference directly.
 
 ### Resolution order
 
-1. **Enumerate the agent's required inputs.** From `get_agent(agent_id).agent.input_schema`, list every field in `required`, plus any optional fields the user explicitly mentioned. Note which ones have `format: "file"`, they get special handling by the backend (see below).
+1. **Enumerate the agent's required inputs.** From the `input_schema` of the agent that `get_agent(agent_id)` returns, list every field in `required`, plus any optional fields the user explicitly mentioned. Note which ones have `format: "file"`, they get special handling by the backend (see below).
 
 2. **Build the mapping using the right syntax for the trigger type** (see the table above). Common auto-mappings for Gmail events:
 
@@ -121,7 +121,7 @@ The webhook payload the server maps against is already the inner object describe
    | `to`, `recipient` | `to` |
    | any file-format field, when payload has `attachment_list` | `attachment_list` (send the whole list, let the backend fetch; do NOT drill into `[0].url`) |
 
-   For file fields specifically: the backend reads `input_schema.properties[field].format == "file"`, uses `toolkit_slug` to know how to fetch the file (Composio fetches the Gmail attachment by message_id automatically), and uploads to the run's S3 collection. Mapping to the array field like `"attachment_list"` is sufficient.
+   For file fields specifically: the backend reads `input_schema["properties"][field]["format"] == "file"`, uses `toolkit_slug` to know how to fetch the file (Composio fetches the Gmail attachment by message_id automatically), and uploads to the run's S3 collection. Mapping to the array field like `"attachment_list"` is sufficient.
 
    Only auto-map when you're confident. If several payload fields could plausibly fit one agent input (e.g. `recipients` vs `to` vs `cc`), ask.
 

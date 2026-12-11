@@ -73,7 +73,7 @@ Do NOT include one-time settings here — those go into `configurations`.
 | `"boolean"` | Toggle | `$.run_input.field_name` |
 
 **Rules:**
-- Every property in `input_schema.properties` creates one user-visible input field.
+- Every property in `input_schema["properties"]` creates one user-visible input field.
 - Fields with `"format": "file"` are accessed as `$.files.field_name` in task mappings.
 - All other fields are accessed as `$.run_input.field_name`.
 - A field referenced as `$.run_input.X` or `$.files.X` in any task mapping MUST exist in `input_schema`.

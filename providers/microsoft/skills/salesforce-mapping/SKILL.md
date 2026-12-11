@@ -56,7 +56,7 @@ Ask what they want ONE time, in plain words:
 
 1. `studio_get_crm_mapping(session_id)`: the questions that can be mapped. Keep to those. `notMappable` explains the rest (secrets, signatures, files).
 2. For each question, `crm_get_schema(search="<its words>")`, or one call per object for a few questions: `crm_get_schema(objects=["Contact"], limit=200)`.
-   Prefer a field whose type fits the question (the tool lists `readsCrmTypes`). Read `references/salesforce_fields.md` for the usual choices and the rules below.
+   Prefer a field whose type fits the question (the tool lists `readsCrmTypes`). Read the `salesforce_fields` reference in this skill's `references` folder for the usual choices and the rules below.
 3. Contact is the client. Use Account or Opportunity only when the question is plainly about the household, company or deal (Account Name, Opportunity Amount).
 
 ### D. Choose, per question
@@ -128,4 +128,4 @@ Mention that sending (picking the Salesforce contact) happens in the PitCrew app
 
 ## References
 
-- `skills/salesforce-mapping/references/salesforce_fields.md` — which Salesforce field and type fits each question, patterns, and a worked example
+- The `salesforce_fields` reference in this skill's `references` folder — which Salesforce field and type fits each question, patterns, and a worked example

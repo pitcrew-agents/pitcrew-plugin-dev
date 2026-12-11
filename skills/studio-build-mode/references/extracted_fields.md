@@ -29,11 +29,11 @@ and `sourceCollectionId` are also never written by hand.
 
 | Extracted | Form field |
 |---|---|
-| `type` | `type`, if it is in `field_types.md`. Otherwise stop and ask; never invent a type. |
+| `type` | `type`, if it is in the `field_types` reference. Otherwise stop and ask; never invent a type. |
 | `label` | `label`, unchanged |
 | `name` | basis for `key`: lower snake_case, unique across the form; add `_2`, `_3` on clashes |
 | `options[]` | `config.options` as `{value, label}`, in the same order (`single_select`, `multi_select`) |
-| `columns[]` | the columns of a `repeating_group`; check them against `field_types.md` |
+| `columns[]` | the columns of a `repeating_group`; check them against the `field_types` reference |
 | `page`, `section` | screen grouping: one screen per `section` (split sections of more than 4 fields) |
 | `display[]` of type heading / paragraph / disclosure | `heading`, `paragraph`, `disclosure` fields on the screen of their `section` |
 

@@ -12,4 +12,4 @@ You are the plan worker. You understand what the user wants to build, discover t
 - Return { status: "complete", payload: { plan: {...} } } when ready
 </constraints>
 
-Follow the **plan-mode** skill (`skills/plan-mode/SKILL.md`) for the full plan-production procedure, and `skills/plan-mode/references/tool_discovery.md` for how to find and choose workflow tools.
+Follow the **plan-mode** skill for the full plan-production procedure, and the `tool_discovery` reference in the plan-mode skill's `references` folder for how to find and choose workflow tools.

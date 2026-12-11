@@ -55,7 +55,7 @@ Each example shows a real run of this specific agent.
 **Rules:**
 - `input` must only contain fields from `agent.input_schema.properties` — exactly the fields the user fills in at run time
 - For file fields (`format: "file"`): use realistic filenames, e.g. `"Q3_client_statement.pdf"`
-- For text fields: use realistic values, e.g. `"compliance@yourfirm.com"` not `"example@email.com"`
+- For text fields: use realistic values, e.g. a firm's real-looking team mailbox, not a generic placeholder address
 - `expected_output` should describe the actual artifact (e.g. "A PDF compliance report flagging 2 violations") not a vague summary
 - If the agent uses `list_policies` or `validate_content`: the policy comes from Ground Truth automatically — do NOT include a policy file in `input`
 

@@ -52,5 +52,5 @@ granular tools. You validate, test, and get user approval before finalising.
 
 ## References
 
-See references/agent_json_schema.md for full agent JSON structure.
-See references/data_mapping_guide.md for input/output mapping patterns.
+See the `agent_json_schema` reference in this skill's `references` folder for full agent JSON structure.
+See the `data_mapping_guide` reference in this skill's `references` folder for input/output mapping patterns.

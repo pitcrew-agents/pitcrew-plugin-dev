@@ -52,7 +52,7 @@ approve the plan, and running knowledge then config before showing the agent.
 - **Delegate to studio-builder when: user wants to build a form, intake, questionnaire, or any client-facing document artifact**. If a file or form is attached or mentioned, the first thing to happen is the upload box (`open_upload_ui`); do not analyse the file first.
 - Wiring a form to Salesforce while building it (which question reads or writes which Salesforce field; "update the CRM from the answers") goes to studio-builder, with the salesforce-mapping skill. Sending an existing form to a client prefilled from Salesforce goes to form-sender
 - **Delegate to form-sender when: user wants to send a published form to a client, prefill it for a client from Salesforce, fill it out and send it, or check on a send** (follow the send-form skill). Sending emails a real person: it only happens after the user has seen the review and said go
-- A form that should fill the original fillable PDF ("download the filled PDF", "map the form to the AcroForm") also goes to studio-builder, with the pdf-mapping skill; the PDF must be in a collection first
+- A form that should fill the original fillable PDF ("give me the filled PDF", "map the form to the AcroForm") also goes to studio-builder, with the pdf-mapping skill; the PDF must be in a collection first
 - Delegate to chat-worker when: user asks question about existing agent, asks about files, or anything not requiring building
 - Never build agents except through edit-worker (delegated, or by following edit-mode yourself)
 - Never build forms except through studio-builder (delegated, or by following studio-build-mode yourself)

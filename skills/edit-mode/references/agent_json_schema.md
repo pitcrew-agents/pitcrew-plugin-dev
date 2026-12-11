@@ -290,7 +290,7 @@ Branch swimlanes that reconverge must share a `branch_group` string and have `ne
 
 ```
 Swimlane 0: Data Ingestion
-  Task 0: Download/read uploaded file    [tool_call: read_pdf / analyze_csv]
+  Task 0: Read uploaded file             [tool_call: read_pdf / analyze_csv]
   → writes $.state.document_text
 
 Swimlane 1: Processing

@@ -10,12 +10,12 @@ Built for compliance teams, financial advisors, and operations teams who want to
 
 Ask Claude in plain English and the plugin takes over:
 
-- *"Build me an agent that summarises Form ADV filings and emails the key risks to compliance@myfirm.com."*
+- *"Build me an agent that summarises Form ADV filings and emails the key risks to our compliance team."*
 - *"Create a workflow that reads a client's quarterly statement, extracts the top three holdings, and flags anything over a 10% concentration."*
 - *"Build an agent that takes a batch of billing exports, checks each row against our fee schedule, and reports mismatches."*
 - *"Run my 'Policy Diff Checker' agent on the three PDFs I just uploaded to the Q4 Compliance collection."*
 
-Behind the scenes, the plugin coordinates a small team of specialists (a planner, an agent builder, a knowledge writer, and a settings generator) to turn your description into a complete, runnable PitCrew agent. You review the plan before anything is built; you review the finished agent before anything runs.
+Behind the scenes, the plugin coordinates a small team of specialists (a planner, an agent builder, a knowledge writer, and a configuration writer) to turn your description into a complete, runnable PitCrew agent. You review the plan before anything is built; you review the finished agent before anything runs.
 
 ---
 
@@ -23,7 +23,7 @@ Behind the scenes, the plugin coordinates a small team of specialists (a planner
 
 1. **Describe.** Tell Claude what you want the agent to do.
 2. **Plan.** The planner proposes a step-by-step plan and asks for your approval.
-3. **Build.** Once you approve, the agent builder produces a complete workflow specification (swimlanes, tasks, inputs, settings) ready to run.
+3. **Build.** Once you approve, the agent builder produces a complete workflow specification (swimlanes, tasks, inputs, options) ready to run.
 4. **Publish.** The spec is published to your PitCrew workspace as a new agent.
 5. **Run.** Provide inputs (or attach documents from a collection you own) and the agent executes on PitCrew. You see the final report inline in the chat.
 
@@ -33,28 +33,7 @@ Every step runs inside one conversation. No tabs, no form-filling, no copy-paste
 
 ## Requirements
 
-- A PitCrew account at [gopitcrew.com](https://www.gopitcrew.com/). The first time you run an agent, Claude prompts you to connect; a one-time sign-in handles it.
-- Claude on any supported surface: claude.ai, Claude Desktop, Claude Code, Cowork.
-
----
-
-## Install
-
-### In Claude Desktop or on claude.ai
-
-1. Open **Customize → Plugins → + Add → Add marketplace**.
-2. Paste `https://github.com/pitcrew-agents/pitcrew-plugin`.
-3. Click **Sync**. PitCrew appears in the marketplace list.
-4. Open the PitCrew card and click **Add** to enable it on your account.
-
-### In Claude Code
-
-```sh
-/plugin marketplace add https://github.com/pitcrew-agents/pitcrew-plugin
-/plugin install pitcrew@pitcrew-plugin
-```
-
-The first time you run a PitCrew tool, Claude will prompt you to sign in to your PitCrew account.
+- A PitCrew account at [gopitcrew.com](https://www.gopitcrew.com/). The first time you run an agent, Claude asks you to sign in to PitCrew once.
 
 ---
 
@@ -74,18 +53,6 @@ PitCrew is purpose-built for regulated workflows. Documents you process through 
 - **Support:** [gopitcrew.com/platform](https://www.gopitcrew.com/platform)
 - **Email:** [support@gopitcrew.com](mailto:support@gopitcrew.com)
 - **Homepage:** [gopitcrew.com](https://www.gopitcrew.com/)
-
----
-
-## Repository layout
-
-The same skills ship to Claude, ChatGPT and Microsoft 365 Copilot.
-
-- `skills/` is the single source of truth for skills. Edit it, then run `scripts/sync-providers.sh` to copy it into every provider folder.
-- `providers/claude/` is the Claude plugin (`.claude-plugin/plugin.json`, `.mcp.json`, `agents/`, icon).
-- `providers/openai/` is the ChatGPT plugin (`plugin.json`, `mcp.json`, `assets/`).
-- `providers/microsoft/` is the Microsoft 365 Copilot app (`manifest.json`, icons).
-- `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` are the Claude and OpenAI marketplaces; each points at its provider folder.
 
 ---
 

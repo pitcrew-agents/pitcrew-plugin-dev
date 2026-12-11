@@ -65,7 +65,7 @@ text mode.
    "Config design" below) and call `create_bulk_run_config`.
 4. **Pick the iterate source.** See the mode table. If the user is ambiguous,
    infer from how they describe the input: a folder path → Mode A; a
-   spreadsheet → Mode B or text; a Drive link → Mode A gdrive; an S3 URI →
+   spreadsheet → Mode B or text; a Drive folder → Mode A gdrive; an S3 location →
    Mode A s3.
 5. **Pre-flight the source** (see "Pre-flight" below).
 6. **Stage files if needed.** For local files, create a staging session,
@@ -119,7 +119,7 @@ Based on the source:
 
 1. Call `get_bulk_run_csv_template(agent_id, config_id)` to get the exact
    header row the backend expects. Use these column names verbatim.
-2. If the user supplied a spreadsheet link (Google Sheets, Excel), read it
+2. If the user supplied a shared spreadsheet (Google Sheets, Excel), read it
    and map its columns onto the template's columns, flagging mismatches.
 3. For each file-field column: decide its `file_sources` entry:
    - Local files → upload to a per-field staging session and use

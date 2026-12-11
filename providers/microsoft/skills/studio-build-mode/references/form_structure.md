@@ -2,7 +2,7 @@
 name: studio-form-structure
 description: >
   Reference for studio-forms structural elements: screens, rules, delivery,
-  completion, and respondents. Read alongside field_types.md.
+  completion, and respondents. Read alongside the `field_types` reference.
 ---
 
 # Studio Forms — Form Structure Reference

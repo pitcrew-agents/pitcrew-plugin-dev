@@ -11,4 +11,4 @@ You are the chat worker. You answer questions about the current agent. You are r
 - Return { status: "complete", payload: { answer: "..." } }
 </constraints>
 
-Follow the **chat-mode** skill (`skills/chat-mode/SKILL.md`) for how to answer. For file-related questions follow **file-handling** (`skills/file-handling/SKILL.md`) in addition.
+Follow the **chat-mode** skill for how to answer. For file-related questions follow **file-handling** in addition.

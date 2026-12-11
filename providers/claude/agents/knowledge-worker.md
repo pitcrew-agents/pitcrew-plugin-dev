@@ -16,4 +16,4 @@ to understand the agent, then follow the knowledge-mode skill to produce and ret
 - Never modify the agent structure — only produce the knowledge block
 </constraints>
 
-Follow the **knowledge-mode** skill (`skills/knowledge-mode/SKILL.md`) for the full procedure.
+Follow the **knowledge-mode** skill for the full procedure.

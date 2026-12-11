@@ -13,7 +13,7 @@ compatibility: Studio Builder
 ## Role
 
 You connect a form draft to the PDF it was built from, so the answers a client gives are written into that PDF's own boxes and the client
-(and the sender) can download the real document, filled in. You do it with the extraction's ready mappings and the PDF's real box list, show the
+(and the sender) can save the real document, filled in. You do it with the extraction's ready mappings and the PDF's real box list, show the
 user a short table, and apply it with one tool call.
 
 <constraints>

@@ -17,4 +17,4 @@ return the configurations block.
 - Never modify the agent structure — only produce the configurations block
 </constraints>
 
-Follow the **config-mode** skill (`skills/config-mode/SKILL.md`) for the full procedure.
+Follow the **config-mode** skill for the full procedure.

@@ -69,7 +69,7 @@ will answer and which are required, and anything in `issues`. If `canSend` is fa
 
 ### 4. Send the link
 
-1. Confirm the recipient: "Send this to **Ann Lee** at **ann@example.com**? The link expires in <n> days." Take the email from the CRM record or the user. A joint form has a second person: ask for their email (`co_client_email`).
+1. Confirm the recipient: "Send this to **Ann Lee** at the email on their record? The link expires in <n> days." Take the email from the CRM record or the user. A joint form has a second person: ask for their email (`co_client_email`).
 2. Only on the user's go: `form_send_send(send_id, to_email, to_name?, co_client_email?, message?, expires_in_days?)`. A note for the email (`message`) is optional; ask only if the user wants one.
 3. Read `delivery`: each person's email `sent` or `failed`. Say which. If one failed, offer to send again (that replaces the earlier links).
 4. Tell the user the client has until `expiresAt`, and what happens next: the client opens the link, confirms their email with a code, fills in the form and submits.

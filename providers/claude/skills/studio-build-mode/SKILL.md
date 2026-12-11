@@ -32,7 +32,7 @@ document collection. Never design fields from the chat description or from memor
 the file itself goes into the collection. Never convert, summarize, transcribe, OCR or compress it
 into Markdown, text or any other file and upload that instead. A converted copy cannot be
 form-extracted (`is_form` works on PDFs only) and loses the layout the extraction needs.
-`requirements.md` is only for when the user gave no file at all.
+A requirements file is only for when the user gave no file at all.
 </constraints>
 
 ## Tools at your disposal
@@ -66,7 +66,7 @@ form-extracted (`is_form` works on PDFs only) and loses the layout the extractio
    - a file the user attached or named (a sample form, a PDF, a spreadsheet of fields, a prior questionnaire);
    - a collection the user names: `list_collections` / `get_collection`, and reuse it;
    - only words, and no file anywhere in the conversation (they described the form in chat): save their requirements verbatim, plus any
-     delivery instructions, as `requirements.md` and treat that file as the source.
+     delivery instructions, as a requirements text file and treat that file as the source.
    If there is neither a file nor a description, ask for one and stop. Do not guess a form.
 2. **Collection.** Reuse the one the user named. If a file is involved, `open_upload_ui` creates it. Otherwise (words only)
    `create_collection(name="Form: <title>", domain="general")`
@@ -103,7 +103,7 @@ form-extracted (`is_form` works on PDFs only) and loses the layout the extractio
    `get_form_extraction(collection_id, md5_hash)` until `status == "completed"` (usually 1-2
    minutes; `failed` means fall back to reading it with citations and tell the user). Then call
    `get_form_fields(collection_id, md5_hash)`. This is the **primary field list**: build the
-   plan from it, using `references/extracted_fields.md` for how to turn each extracted field into a
+   plan from it, using the `extracted_fields` reference in this skill's `references` folder for how to turn each extracted field into a
    form field. Still run step 6 to check what the extraction cannot tell you.
 6. **Read it from the collection.** Run `get_relevant_citations(query, document_id=<id>, top_k=15)`
    several times, never once. Query for: section and screen titles, each field label and its
@@ -172,7 +172,7 @@ Use what the user said; for anything unsaid, propose the default below and let t
 | `oneRowPerQuestion` | `true` only for joint forms that repeat the same question for both holders | Merges them into one row on the "What you control" tab |
 | `prefilled` | leave out (`"rows"`: known answers read-only with a change link); `"inputs"` when clients are expected to edit most of them | |
 
-See `references/form_structure.md` ("Form-level settings") for the details.
+See the `form_structure` reference in this skill's `references` folder ("Form-level settings") for the details.
 
 **Wording.** Write only the form's own content: labels, help text, option labels, headings, validation messages, screen titles, intros and headings, the completion message.
 Never write the platform's own words (Back, Submit, Continue, Upload, loading and error messages, "Step n of N", Yes/No): the spec has no property for them and refuses the form if
@@ -199,7 +199,7 @@ Rules:
 - Unstated verification: propose `email_code`, 6 digits. Unstated expiry: say "platform default (14 days)" or ask. Never silently leave the form without a verification choice: the schema default is `sms_code` with no destination.
 - `sentTo` must be the key of an email or mobile phone field that exists in the form (add one if missing; a mobile phone field uses `"config": {"kind": "mobile"}`). At send time the code goes to the contact the advisor enters; `sentTo` just has to name a real field.
 - **SMS is not live yet.** The platform emails verification codes even for `sms_code`. If the user asks for SMS, build it as asked, then tell them plainly.
-- A joint form can give the co-holder their own `verification` on that respondent (see `form_structure.md`).
+- A joint form can give the co-holder their own `verification` on that respondent (see the `form_structure` reference).
 - `studio_set_delivery` replaces the whole verification block each time. Send the method and its destination together.
 
 ### 3. Create session
@@ -212,8 +212,8 @@ If it returns an error about the collection, go back to step 0. Do not work arou
 
 ### 4. Write fields
 
-Read `skills/studio-build-mode/references/field_types.md` to pick the exact type strings, and
-`skills/studio-build-mode/references/manual_fill_example.md` for a complete, validated joint form
+Read the `field_types` reference in this skill's `references` folder to pick the exact type strings, and
+the `manual_fill_example` reference for a complete, validated joint form
 (advisor-filled fields, two respondents, conditional fields, defaults, rules, completion variants).
 
 Call `studio_write_fields` ONCE with:
@@ -240,14 +240,14 @@ them to the user (for example the SMS note). Then `studio_validate_form`.
 ### 5c. Salesforce (only when the user wants it)
 
 If the user mentioned Salesforce, a CRM, prefill from client records, or updating the CRM from answers, follow the **salesforce-mapping** skill
-(`skills/salesforce-mapping/SKILL.md`) now that the fields exist: it maps each question to a Salesforce field for prefill (read) and write-back,
+now that the fields exist: it maps each question to a Salesforce field for prefill (read) and write-back,
 and sets manual or automatic write-back. Put its mapping table in the plan you show at step 2 when you already know the user wants it.
 If they did not mention it, skip this step and do not bring it up.
 
 ### 5d. Fill the original PDF (when the source is a fillable PDF)
 
 If the form was built from a fillable PDF (an AcroForm) in the collection, or the user wants the client's answers in the original PDF, follow the
-**pdf-mapping** skill (`skills/pdf-mapping/SKILL.md`) now that the fields exist: it maps each question to a box of the PDF, so "Download your copy"
+**pdf-mapping** skill now that the fields exist: it maps each question to a box of the PDF, so "Download your copy"
 is that PDF, filled in. The PDF must already be in a collection (step 0 did that); if it is not, ask the user to upload it to one. Start from the
 `sourceMapping` each extracted field already carries. Put "fills the original PDF: yes/no" in the plan you show at step 2. If the PDF is scanned or
 has no fillable boxes, say so: the copy is then a summary.
@@ -295,31 +295,31 @@ Max 3 repair attempts; if still failing, tell the user which errors remain.
 
 - For a form PDF, start from `get_form_fields`; do not retype the form from the PDF text. Keep the extracted labels and options exactly; change a type only with the user's OK.
 - Work out of the collection: no field without a source, or without the user's OK under "Added by me".
-- NEVER invent type names. Use only canonical strings from field_types.md.
+- NEVER invent type names. Use only canonical strings from the `field_types` reference.
 - `signature` needs `config.signers[{role, nameField}]` and `config.typedMustMatch`.
 - **Who signs.** A signature is always signed by the client or co-client themselves: `owner` stays `client`, the signer `role` is `client` or `co_client`, never `member`. The validator rejects anything else. An advisor or "registered representative" signature or name block from the source form is NOT a signature field: leave it out, or make it a `paragraph` that says the representative completes it separately, and tell the user.
 - **Sign and date is one field.** The date is stamped by the server when the client signs. Do not add a separate date field next to a signature, and do not ask the client to type a date for it.
 - **Advisor-filled fields** (`owner: member`) that are `required` must be filled by the advisor BEFORE the form is sent, or the send is blocked. Use them only for values the advisor really has; otherwise make the field client-owned.
 - **Typed name match.** `typedMustMatch` points at a `person_name` field. The client may type the full name or just first and last. Say so in the field's `helpText`.
 - `consent` needs `config.text` and `config.textVersion` and takes NO `validation` block. `heading`, `paragraph`, `disclosure`, `group`, `hidden` and `calculated` take none either; the validator rejects them ("Extra inputs are not permitted").
-- Only use `validation` keys the type allows (for example `minAge` only on `date_of_birth`, `minSelected` only on `multi_select`). `field_types.md` lists them.
+- Only use `validation` keys the type allows (for example `minAge` only on `date_of_birth`, `minSelected` only on `multi_select`). The `field_types` reference lists them.
 - `government_id` and `bank_account` are **secret and web-only** — never include them in SMS forms.
 - Conditional fields: `visibleWhen` and `requiredWhen` are always `{"expr": "..."}` objects.
 - Do NOT hand-write `binding`, `writeBack`, `sourceMapping`, `connectors` or `sourceCollectionId` in fields. Salesforce prefill and write-back are set only with `studio_set_crm_mapping` (step 5c, the **salesforce-mapping** skill); filling the original PDF only with `studio_set_pdf_mapping` (step 5d, the **pdf-mapping** skill). Without them every field is filled by hand and the copy is a summary.
-- Decide who fills each field: client (default), advisor (`"owner": "member"`), or a second person (`"respondent": "co_client"`). See "Who fills each field" in `form_structure.md`.
+- Decide who fills each field: client (default), advisor (`"owner": "member"`), or a second person (`"respondent": "co_client"`). See "Who fills each field" in the `form_structure` reference.
 - Multi-respondent: include `respondents` in `studio_write_fields`, listing `client` first and then `co_client`; add `"respondent": "co_client"` on co-client fields.
-- **Words.** Write the form's own content only. Never write the platform's words (Back, Submit, Continue, loading and error text): there is no property for them, and a stray property makes the form invalid. A screen has no `submitLabel`. Optional overrides only when the form needs its own wording (`references/form_structure.md`, "What you write, and what the platform says").
+- **Words.** Write the form's own content only. Never write the platform's words (Back, Submit, Continue, loading and error text): there is no property for them, and a stray property makes the form invalid. A screen has no `submitLabel`. Optional overrides only when the form needs its own wording (the `form_structure` reference in this skill's `references` folder, "What you write, and what the platform says").
 - **Progress.** A form with no `progress` setting shows no progress line: always decide it (step 2a).
 - Completion variants use `when`, never `condition`.
 - Set delivery with `studio_set_delivery`, never by hand-editing `delivery` JSON.
-- Expressions only use the grammar in `form_structure.md`; the validator rejects anything else.
+- Expressions only use the grammar in the `form_structure` reference; the validator rejects anything else.
 - Read every `studio_validate_form` error as `path: message` and fix the field the path points at.
 
 ## References
 
-- `skills/studio-build-mode/references/field_types.md` — all 52 types with examples
-- `skills/studio-build-mode/references/form_structure.md` — screens, rules, delivery, completion, who fills each field, expression grammar
-- `skills/studio-build-mode/references/extracted_fields.md` — turning `get_form_fields` output into fields, screens and keys
-- `skills/studio-build-mode/references/manual_fill_example.md` — a complete validated two-respondent form
-- `skills/salesforce-mapping/SKILL.md` — Salesforce prefill and write-back (step 5c)
-- `skills/pdf-mapping/SKILL.md` — fill the original fillable PDF with the answers (step 5d)
+- The `field_types` reference in this skill's `references` folder — all 52 types with examples
+- The `form_structure` reference in this skill's `references` folder — screens, rules, delivery, completion, who fills each field, expression grammar
+- The `extracted_fields` reference in this skill's `references` folder — turning `get_form_fields` output into fields, screens and keys
+- The `manual_fill_example` reference in this skill's `references` folder — a complete validated two-respondent form
+- The `salesforce-mapping` skill — Salesforce prefill and write-back (step 5c)
+- The `pdf-mapping` skill — fill the original fillable PDF with the answers (step 5d)

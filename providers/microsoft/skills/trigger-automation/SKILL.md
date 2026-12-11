@@ -121,7 +121,7 @@ The webhook payload the server maps against is already the inner object describe
    | `to`, `recipient` | `to` |
    | any file-format field, when payload has `attachment_list` | `attachment_list` (send the whole list, let the backend fetch; do NOT drill into `[0].url`) |
 
-   For file fields specifically: the backend reads `input_schema.properties[field].format == "file"`, uses `toolkit_slug` to know how to download (Composio fetches the Gmail attachment by message_id automatically), and uploads to the run's S3 collection. Mapping to the array field like `"attachment_list"` is sufficient.
+   For file fields specifically: the backend reads `input_schema.properties[field].format == "file"`, uses `toolkit_slug` to know how to fetch the file (Composio fetches the Gmail attachment by message_id automatically), and uploads to the run's S3 collection. Mapping to the array field like `"attachment_list"` is sufficient.
 
    Only auto-map when you're confident. If several payload fields could plausibly fit one agent input (e.g. `recipients` vs `to` vs `cc`), ask.
 

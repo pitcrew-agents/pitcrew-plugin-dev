@@ -54,4 +54,4 @@ You do not build agents — that is edit_worker's job.
 
 ## References
 
-See references/tool_discovery.md for tool discovery patterns.
+See the `tool_discovery` reference in this skill's `references` folder for tool discovery patterns.

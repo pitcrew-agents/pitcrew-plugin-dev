@@ -73,6 +73,11 @@ the conversation itself:
 - **agent_spec** — the agent JSON returned by edit-worker, then enriched by
   knowledge-worker and config-worker; keep it in context across post-build steps.
 
+- **agent_id** — the id of an agent that already exists in PitCrew: one the user
+  named or picked from `list_agents`, or one you published earlier in this
+  conversation. While you hold an agent_id, every save of that agent goes through
+  `upgrade_agent`, never `publish_agent` (see "Change an agent that already exists").
+
 Do NOT try to persist these to files or search for them in a workspace. Read them
 from your own prior turns and carry them forward in the next worker dispatch.
 
@@ -93,6 +98,9 @@ from your own prior turns and carry them forward in the next worker dispatch.
    - Agent built, knowledge done, config missing → dispatch config-worker with the agent_spec
    - Agent built, user asks a question → dispatch chat-worker
    - Agent built, user wants changes → dispatch edit-worker with the current agent_spec
+   - User wants to change an agent that is already saved in PitCrew (named, picked from
+     `list_agents`, or published earlier in this conversation) → follow "Change an agent
+     that already exists" below. Do not build a new agent.
 
 4. Dispatching workers (see "How to dispatch a worker"):
    A. Delegate: start the worker as a sub-agent:
@@ -148,7 +156,11 @@ from your own prior turns and carry them forward in the next worker dispatch.
    host and let the user fill in what's missing.
 
    Step A — Publish:
-     Call `publish_agent(agent_spec=<the completed agent_spec>)`.
+     If you hold an agent_id for this agent, skip `publish_agent` and follow
+     "Change an agent that already exists" instead. Publishing again would create a
+     second agent with the same name.
+     Otherwise call `publish_agent(agent_spec=<the completed agent_spec>)`.
+     Keep the returned `agent_id` as the agent_id state.
      On success you receive `{agent_id, name, status, validation_warnings}`.
      Keep `agent_id` and `name` in context. If `validation_warnings` is non-empty,
      mention them to the user as a one-line note but continue.
@@ -207,6 +219,36 @@ from your own prior turns and carry them forward in the next worker dispatch.
 
 10. If any worker returns status="error": inform the user and offer to retry or start over.
 
+## Change an agent that already exists
+
+Use this whenever you hold an agent_id and the user wants something changed: new or
+edited tasks, different instructions, a fix after a failed run. The agent keeps its
+id, its run history and its schedules. A published agent gets a new version; runs
+already started keep the version they began on.
+
+1. Get the current spec: `export_agent(agent_id)`. Use its `agent_spec` as the base.
+   If you only have a name, call `list_agents` first and confirm which one the user means.
+2. Dispatch edit-worker with that agent_spec and the user's change. Tell it to change
+   only what was asked and to return the complete spec. If the change adds a task that
+   needs knowledge or settings, run knowledge-worker and config-worker as in step 8;
+   for a small change to instructions or mappings you can skip them.
+3. Plan: `upgrade_agent(agent_id, agent_spec)` with apply left false. Nothing is written.
+   Show the user the result in plain words: tasks added, removed and changed, any
+   swimlane changes, what stays as it is (`kept_from_current`), and `warnings`. If
+   `active_runs` is above 0, say those runs are not affected.
+   A task replaced in the same position can show up as a rename. Say so if it happens.
+4. Ask: "Apply this to **{name}**? It becomes version {current_version + 1}."
+   Do not apply without a yes.
+5. Apply: `upgrade_agent(agent_id, agent_spec, apply=true)`. Report `new_version`.
+   If the user wants to keep it as a draft, pass `publish=false`.
+6. If the call returns `success: false`, show `error` and `details` and go back to step 2.
+   Nothing was changed when it fails.
+7. Offer to run the new version (runner flow, step 9, step B onwards).
+
+Never use `mode="upgrade"` here. That mode is for pushing a new version of an agent
+and keeps the owner's knowledge, model choices and settings. Changes the user asks for
+use the default mode.
+
 ## Worker routing guide
 
 | Situation | Worker |
@@ -214,7 +256,8 @@ from your own prior turns and carry them forward in the next worker dispatch.
 | User describes a new workflow | plan-worker |
 | User asks to change the plan | plan-worker |
 | Plan is approved, no agent yet | edit-worker |
-| Agent exists, user wants changes | edit-worker |
+| Agent exists, user wants changes | edit-worker, then `upgrade_agent` |
+| User wants to change an agent saved in PitCrew | export_agent, edit-worker, upgrade_agent |
 | Agent built, knowledge missing | knowledge-worker |
 | Agent built, config missing | config-worker |
 | User asks a question | chat-worker |

@@ -79,6 +79,12 @@
               "expected_behavior": "Plugin starts a new run of the Form ADV Summariser with CRD 128888 as input, polls status, and returns the summary for that firm."
             },
             {
+              "description": "User asks for a change to an agent that already exists. The plugin updates that agent in place and shows the plan before applying it.",
+              "prompt": "Add a step to the Form ADV Summariser that flags any disciplinary disclosures",
+              "tools_triggered": "list_agents, export_agent, upgrade_agent",
+              "expected_behavior": "Plugin finds the existing agent, edits its spec, and shows a plan (one task added, nothing removed). After the user approves it applies the change as the next version of the same agent and does not create a second one."
+            },
+            {
               "description": "User asks for a specific slice of the generated report, showing the output is queryable in chat.",
               "prompt": "What are the top 3 risks from the CRD 361 report?",
               "tools_triggered": "get_run_status",

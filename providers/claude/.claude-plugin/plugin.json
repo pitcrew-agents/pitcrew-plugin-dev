@@ -1,7 +1,7 @@
 {
   "name": "pitcrew-dev",
   "displayName": "PitCrew (Dev)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build and run AI agents by chatting. Describe an agent in plain English and PitCrew drafts it, publishes it to your workspace, and runs it on your documents, without leaving the conversation.",
   "author": {
     "name": "PitCrew",
@@ -10,7 +10,7 @@
   },
   "homepage": "https://www.gopitcrew.com/",
   "repository": "https://github.com/pitcrew-agents/pitcrew-plugin-dev",
-  "icon": "./icon.svg",
+  "icon": "./icon.png",
   "license": "MIT",
   "documentationUrl": "https://www.gopitcrew.com/docs/mcp",
   "supportUrl": "https://www.gopitcrew.com/platform",

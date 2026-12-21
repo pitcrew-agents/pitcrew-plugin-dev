@@ -117,7 +117,7 @@ are unsure; an element with an existing id replaces it. Batch related elements (
 so every error is reported together.
 
 When writing screens, add the live settings as tab screens, one per kind (people, agents,
-connections), each `placement: "tab"` and `access: ["member"]`; see `dashboard_sections.md`. Give an
+connections), each `placement: "tab"` and `access: ["member"]`; see the `dashboard_sections` reference. Give an
 agent's `paused` setting `defaultValue: "no"`.
 
 ### 4. Read every answer
@@ -171,9 +171,9 @@ includes settings, say so.
 
 Read these from this skill's `references` folder as needed:
 
-- `dashboard_sections.md`: what each section holds, with real shapes
-- `expressions.md`: names, functions and the mistakes people make
-- `patterns.md`: a ticket board with an agent, and a settings object read by a formula
+- `dashboard_sections`: what each section holds, with real shapes
+- `expressions`: names, functions and the mistakes people make
+- `patterns`: a ticket board with an agent, and a settings object read by a formula
 
 ## Return values (when run by the orchestrator)
 

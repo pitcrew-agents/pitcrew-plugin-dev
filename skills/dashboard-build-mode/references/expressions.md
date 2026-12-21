@@ -12,7 +12,7 @@ Try one first with `dashboard_check_expression` (syntax and functions). Names ar
 | `records.funds` | every record of a list | any expression |
 | `records.time_saved.rates.triage` | a value of an object (a path through its groups) | expressions and formulas |
 | `settings.drafter.reply_mode.value` | a shared agent setting, as applied | conditions |
-| `user.personId`, `user.name`, `user.email`, `user.role`, `user.kind` | the signed-in person | expressions |
+| `user` with `personId`, `name`, `email`, `role` or `kind` (as in `user.personId`) | the signed-in person | expressions |
 | `view`, `action`, `org` | filters and selection; what was typed into an action; the organization | expressions |
 | `metric.cleared` | another figure | formulas only |
 
@@ -27,7 +27,7 @@ Over a list: `count(list, test)`, `filter`, `find`, `any`, `all`, `distinct`, `s
 
 ## Mistakes
 
-- A single-select value is an object: compare `draft.fund.value`, not `draft.fund`, when the field is a select. Check how the existing expressions read the field before guessing.
+- A single-select value is an object: compare its `value` (as in `draft.fund.value`), not the field itself, when the field is a select. Check how the existing expressions read the field before guessing.
 - `null`, not `None` or `""`, for empty. Test emptiness with `== null`.
 - Text literals inside an expression use single quotes: `record.preparing_reply != 'yes'`.
 - A formula is arithmetic only: numbers, `+ - * /`, brackets and a sign, with `metric.<id>` and `records.<structure>.<field>`. Nothing else.

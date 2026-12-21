@@ -77,9 +77,9 @@ Ask what they want ONE time, in plain words:
 **Salesforce mapping** (write-back: manual — the sender clicks Sync after the client submits)
 | Question (key)        | Reads                  | Writes back to          | Approval        |
 |-----------------------|------------------------|-------------------------|-----------------|
-| Full name (full_name) | Contact.Name           | —                       |                 |
-| Email (email)         | Contact.Email          | Contact.Email           | sender          |
-| Mobile (mobile)       | —                      | Contact.MobilePhone     | sender          |
+| First name (first_name)| Contact.FirstName     | —                       |                 |
+| Mobile (mobile)       | Contact.MobilePhone    | Contact.MobilePhone     | sender          |
+| Job title (title)     | —                      | Contact.Title           | sender          |
 | Annual income (income)| Contact.Income__c      | Contact.Income__c       | admin only      |
 Not mapped: ssn (secret), signature, joint holder's questions.
 ```
@@ -88,12 +88,13 @@ Say what you left unmapped and why. When the user agrees, one call:
 
 ```
 studio_set_crm_mapping(session_id,
-  read={"full_name": "Contact.Name", "email": "Contact.Email", "income": "Contact.Income__c"},
-  write={"email": "Contact.Email", "mobile": "Contact.MobilePhone",
+  read={"first_name": "Contact.FirstName", "mobile": "Contact.MobilePhone", "income": "Contact.Income__c"},
+  write={"mobile": "Contact.MobilePhone", "title": "Contact.Title",
          "income": {"target": "Contact.Income__c", "policy": "admin_approval"}},
   write_back="manual")
 ```
 
+- A field path is the object and the field joined by a dot. Use each `path` exactly as `crm_get_schema` returns it.
 - Read `warnings` and `pathsChecked` in the reply and relay them.
 - On `success: false` read `problems` (every refusal at once), fix them, and call again. Nothing was applied.
 - Then `studio_validate_form`, and show the final mapping with `studio_get_crm_mapping`.

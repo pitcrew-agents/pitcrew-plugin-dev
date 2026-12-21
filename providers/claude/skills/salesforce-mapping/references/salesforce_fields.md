@@ -23,17 +23,20 @@ map it read-only or make the form's option values match.
 
 ## Usual standard fields (Contact is the client)
 
-| Question | Usual field | Notes |
-|---|---|---|
-| Full name | `Contact.Name` | Read only in Salesforce: prefill, don't write |
-| Email | `Contact.Email` | Read and write |
-| Mobile phone | `Contact.MobilePhone` | Read and write |
-| Home or other phone | `Contact.Phone`, `Contact.HomePhone`, `Contact.OtherPhone` | Check which the org uses |
-| Date of birth | `Contact.Birthdate` | `date` |
-| Mailing address | `Contact.MailingAddress` | Read only as a whole |
-| Employer, company | `Account.Name` | Changes the shared Account: prefill only unless the user wants it written |
-| Job title | `Contact.Title` | |
-| Opportunity amount, stage | `Opportunity.Amount`, `Opportunity.StageName` | Newest open opportunity of the client's account |
+A field's path is the object and the field joined by a dot (for example `Contact.MobilePhone`). Use each `path` exactly as
+`crm_get_schema` returns it.
+
+| Question | Object | Usual field | Notes |
+|---|---|---|---|
+| Full name | Contact | `Name` | Read only in Salesforce: prefill, don't write |
+| Email | Contact | `Email` | Read and write |
+| Mobile phone | Contact | `MobilePhone` | Read and write |
+| Home or other phone | Contact | `Phone`, `HomePhone`, `OtherPhone` | Check which the org uses |
+| Date of birth | Contact | `Birthdate` | `date` |
+| Mailing address | Contact | `MailingAddress` | Read only as a whole |
+| Employer, company | Account | `Name` | Changes the shared Account: prefill only unless the user wants it written |
+| Job title | Contact | `Title` | |
+| Opportunity amount, stage | Opportunity | `Amount`, `StageName` | Newest open opportunity of the client's account |
 
 Search by the question's words: `crm_get_schema(search="birth")`, `search="mobile"`, `search="income"`.
 Citizenship, employment status, trusted contact, risk tolerance, net worth and similar are usually **custom fields**: search for them, and if
@@ -41,10 +44,10 @@ nothing matches, leave the question unmapped and tell the user (they can ask the
 
 ## Patterns
 
-- **Confirm-and-correct** (most common): reads `Contact.Email`, writes `Contact.Email`. The client sees their address filled in, fixes it if wrong, and the fix goes back.
+- **Confirm-and-correct** (most common): reads the contact's `Email` and writes the same field. The client sees their address filled in, fixes it if wrong, and the fix goes back.
 - **Prefill only**: reads, no write. Right for names and anything the form must not change in the CRM.
 - **Write only**: no read, writes. A new answer the CRM should keep (a number the sender types when sending, a new preference).
-- **Read one, write another**: reads `Account.Name`, writes `Contact.Title`. Rare; say why.
+- **Read one, write another**: reads the account's `Name`, writes the contact's `Title`. Rare; say why.
 
 ## Write-back mode
 
@@ -56,17 +59,20 @@ nothing matches, leave the question unmapped and tell the user (they can ask the
 
 ## A worked example
 
-Form questions: `full_name` (person_name), `email`, `mobile` (phone), `dob` (date_of_birth), `employer` (short_text), `income` (currency), `ssn` (government_id).
+Form questions: `first_name` (short_text), `email`, `mobile` (phone), `dob` (date_of_birth), `employer` (short_text), `income` (currency), `ssn` (government_id).
 
 ```
 crm_get_schema(objects=["Contact"], search="birth")      → Contact.Birthdate  (date)
 crm_get_schema(search="income")                          → Contact.Annual_Income__c (currency, updateable)
 studio_set_crm_mapping(session_id,
-  read ={"full_name": "Contact.Name", "email": "Contact.Email", "mobile": "Contact.MobilePhone",
-         "dob": "Contact.Birthdate", "employer": "Account.Name", "income": "Contact.Annual_Income__c"},
-  write={"email": "Contact.Email", "mobile": "Contact.MobilePhone", "dob": "Contact.Birthdate",
+  read ={"first_name": "Contact.FirstName", "mobile": "Contact.MobilePhone",
+         "dob": "Contact.Birthdate", "income": "Contact.Annual_Income__c"},
+  write={"mobile": "Contact.MobilePhone", "dob": "Contact.Birthdate",
          "income": {"target": "Contact.Annual_Income__c", "policy": "admin_approval"}},
   write_back="manual")
 ```
 
-Left unmapped: `ssn` (secret). `full_name` and `employer` are prefill only (Name is read only; Account.Name belongs to the shared account).
+`email` and `employer` go in the same call, with the paths `crm_get_schema` returns for the contact's `Email` field (read and write) and the
+account's `Name` field (read only, because it belongs to the shared account).
+
+Left unmapped: `ssn` (secret). `first_name` is prefill only.

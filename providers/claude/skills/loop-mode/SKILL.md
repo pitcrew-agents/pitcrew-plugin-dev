@@ -51,7 +51,7 @@ Add these four fields to the swimlane object alongside `name`, `position`, and `
 | Field | Required | Description |
 |---|---|---|
 | `loop_source` | Yes | JSONPath to the list in state. Must point to an array: `$.state.emails`, `$.state.records` |
-| `loop_item_key` | Yes | Name of the state key injected per iteration. Tasks read the current item via `$.state.<loop_item_key>` |
+| `loop_item_key` | Yes | Name of the state key injected per iteration. Tasks read the current item via `$.state.{loop_item_key}` |
 | `loop_error_policy` | No | `"skip_errors"` (default), `"fail_fast"`, or `"require_all"` |
 | `loop_output_mapping` | No | Fields to collect from each iteration into the results list. If omitted, the last task's full output is stored per iteration |
 
@@ -62,7 +62,7 @@ Add these four fields to the swimlane object alongside `name`, `position`, and `
 Within a loop swimlane's tasks, the current iteration item is available at:
 
 ```
-$.state.<loop_item_key>
+$.state.{loop_item_key}
 ```
 
 Example: if `loop_item_key` is `"current_email"`:
@@ -83,7 +83,7 @@ The item can be a string, number, or object — match the dot-access path to the
 After the loop completes, the accumulated results are stored at:
 
 ```
-$.state.<swimlane_name_snake_case>_results
+$.state.{swimlane_name_snake_case}_results
 ```
 
 The results key is the swimlane `name` lowercased with spaces and hyphens replaced by underscores,
@@ -95,9 +95,9 @@ Each entry in the results list has:
 ```json
 {
   "index": 0,
-  "item": <the original item>,
+  "item": "{the original item}",
   "success": true,
-  "<loop_output_mapping keys>": <extracted values>
+  "{loop_output_mapping keys}": "{extracted values}"
 }
 ```
 
@@ -243,9 +243,9 @@ Agent: user uploads a JSON file of emails, the agent reads it, then analyses eac
 
 1. `loop_source` must point to an array that a **previous swimlane** writes to `$.state.*`
 2. `loop_item_key` must be a simple identifier string (`current_email`, not `$.state.current_email`)
-3. Tasks inside the loop swimlane read the current item via `$.state.<loop_item_key>`
+3. Tasks inside the loop swimlane read the current item via `$.state.{loop_item_key}`
 4. The first task in the loop swimlane must have `dependencies: []`
-5. The results key downstream is `$.state.<swimlane_name_snake_case>_results`
+5. The results key downstream is `$.state.{swimlane_name_snake_case}_results`
 6. Loop tasks use normal `llm_call` / `tool_call` task types — no special loop task_type exists
 7. `loop_output_mapping` task refs use the **loop swimlane's own position** number (e.g. `sl1_t0` if the loop is swimlane position 1)
 8. Do NOT put network-dependent tool_calls (Composio integrations) inside a loop body — use batch tools instead

@@ -158,13 +158,13 @@ For Mode A `iterate_staging` or Mode B per-field staging:
 Before calling `start_bulk_run`, show the user:
 
 ```
-About to run <agent name> in bulk.
-  Config: <config name>  (iterate: <fields>; shared: <fields>)
-  Source: <mode> — <N> items
+About to run {agent name} in bulk.
+  Config: {config name}  (iterate: {fields}; shared: {fields})
+  Source: {mode} — {N} items
   Shared values:
-    <field>: <summary of value>
+    {field}: {summary of value}
     ...
-  Expected child runs: <N>
+  Expected child runs: {N}
 Confirm?
 ```
 

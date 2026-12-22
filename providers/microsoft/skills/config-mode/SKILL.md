@@ -110,7 +110,7 @@ Return the configurations object in your completion payload with exactly this JS
   "schema_version": "1.0",
   "display": {
     "title": "Human-friendly settings title",
-    "layout_hint": "threshold_heavy | list_heavy | toggle_heavy | auto"
+    "layout_hint": "one of: threshold_heavy, list_heavy, toggle_heavy, auto"
   },
   "presets": [],
   "groups": [
@@ -118,20 +118,20 @@ Return the configurations object in your completion payload with exactly this JS
       "id": "group_id",
       "label": "Group Label",
       "description": "One sentence describing this group",
-      "icon": "settings | document | bar_chart | tags | mail | sliders | database",
-      "icon_color": "blue | purple | green | slate | orange | red"
+      "icon": "one of: settings, document, bar_chart, tags, mail, sliders, database",
+      "icon_color": "one of: blue, purple, green, slate, orange, red"
     }
   ],
   "fields": [
     {
       "key": "snake_case_key",
-      "kind": "number | flag | enum | text | string_array | kv_map",
+      "kind": "one of: number, flag, enum, text, string_array, kv_map",
       "label": "Human label",
       "description": "One sentence",
       "group": "group_id",
-      "visibility": "primary | advanced | internal",
+      "visibility": "one of: primary, advanced, internal",
       "enabled": true,
-      "default": <hardcoded value from the task>,
+      "default": "{hardcoded value from the task}",
       "targets": [{"ref": "sl0_t1", "param": "exact_param_name"}]
     }
   ]

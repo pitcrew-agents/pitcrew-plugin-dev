@@ -82,7 +82,7 @@ These cover most workflows. Still confirm each one with `get_workflow_tool_schem
 
 | Tool | When to use |
 |---|---|
-| `download_file` | Download a file from a URL to make it available for other tools |
+| `download_file` | Fetch a file so other tools can read it |
 | `read_pdf` | Extract text from a PDF |
 | `read_pdf_tables` | Extract tables from a PDF |
 | `analyze_csv` | Parse and analyse a CSV file |

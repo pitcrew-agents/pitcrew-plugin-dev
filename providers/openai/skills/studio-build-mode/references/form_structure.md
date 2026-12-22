@@ -57,7 +57,7 @@ The form owns its own content; the platform owns its own words. Ask of any piece
 
 - **You write** (plain text, 1–400 characters, written on the thing it labels): field labels, help text, option labels, headings and paragraphs, validation messages,
   screen titles, headings and intros, rule messages, the completion title and message, and the emails the client receives.
-- **The platform says** (there is no property; never try to write them): Back, Send, Submit, Continue, Upload, Download, Cancel, Remove; loading, error and
+- **The platform says** (there is no property; never try to write them): Back, Send, Submit, Continue, Upload, Cancel, Remove and the other buttons; loading, error and
   confirmation messages; "Step n of N" wording; "Yes" and "No" and dates; the labels inside the name, address, phone, ID, signature and consent widgets;
   the end-of-preview message and the "What you control" tab's sentences. The spec refuses any property it doesn't list, so a stray one makes the form invalid.
 - **Optional overrides** (write one only when this form needs its own wording; otherwise leave it out and the platform's own is used):

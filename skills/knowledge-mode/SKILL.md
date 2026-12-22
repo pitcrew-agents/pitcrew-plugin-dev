@@ -71,7 +71,7 @@ Each careful zone describes a situation where the agent may produce unexpected r
   "risk": "What can go wrong in plain terms",
   "is_quantifiable": true,
   "condition": "file_size_mb > 50",
-  "recommended_action": "Warn | Block | Skip | Manual review"
+  "recommended_action": "one of: Warn, Block, Skip, Manual review"
 }
 ```
 

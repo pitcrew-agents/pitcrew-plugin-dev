@@ -2,8 +2,8 @@
 name: pdf-mapping
 description: >
   Make a form artifact fill the original fillable PDF (an AcroForm, such as a
-  custodian's account application) with the client's answers, so "Download your
-  copy" is that PDF, filled in. Maps each question to a box of the PDF. Use when
+  custodian's account application) with the client's answers, so the client's
+  copy is that PDF, filled in. Maps each question to a box of the PDF. Use when
   the form is built from a fillable PDF in a collection, or the user asks for the
   client's answers in the original PDF. Runs inside studio-build-mode, after the
   fields exist.
@@ -70,7 +70,7 @@ Read the reply:
 
 ### D. What the client gets
 
-After publishing, "Download your copy" on the form, and the sender's copy of a send, are the PDF filled in from the answers, flattened (not editable). Only
+After publishing, the client's copy of the form, and the sender's copy of a send, are the PDF filled in from the answers, flattened (not editable). Only
 answered questions the client could see are written; secrets are written masked, as the form shows them; a checkbox already ticked in the PDF stays ticked.
 If the form has a question the PDF has no box for, its answer is not in the PDF: say so if it matters to the user.
 

@@ -38,8 +38,8 @@ A list of records (default) or an object (`"shape": "object"`).
 
 List:
 ```json
-{"id": "tickets", "label": "Tickets", "nameField": "subject",
- "fields": [{"key": "id", "type": "integer", "label": "Id", "config": {}},
+{"id": "tickets", "label": "Tickets", "idField": "ticket_no", "nameField": "subject",
+ "fields": [{"key": "ticket_no", "type": "integer", "label": "Ticket number", "config": {}},
             {"key": "subject", "type": "short_text", "label": "Subject", "config": {}},
             {"key": "closed_at", "type": "datetime", "label": "Closed", "config": {}},
             {"key": "owner", "type": "single_select", "label": "Owner", "widget": "dropdown",
@@ -47,7 +47,7 @@ List:
  "groups": [{"key": "open", "label": "Open", "when": {"expr": "record.closed_at == null"}}],
  "store": {"kind": "records", "access": {"fields": ["owner"]}, "searchFields": ["subject"]}}
 ```
-`groups` say which records belong together (a figure or a table can use one). `store.kind: "records"` keeps records one at a time; `access.fields` names the fields that say who may see a record (needs `access_people`, and those fields must be people pickers: `options.kind: "people"` with `valueField` and `labelField`).
+`idField` names the field that identifies each record (`id` when left out). `groups` say which records belong together (a figure or a table can use one). `store.kind: "records"` keeps records one at a time; `access.fields` names the fields that say who may see a record (needs `access_people`, and those fields must be people pickers: `options.kind: "people"` with `valueField` and `labelField`).
 
 Object (what a settings screen fills in, key by key; refuses idField, groups, store, initialRows, validation):
 ```json
@@ -82,7 +82,7 @@ A setting can be a choice, a yes or no, or a number. `shared: true` lets an expr
  "effects": [{"kind": "set", "values": {"owner": {"expr": "draft.owner"}, "owner_note": {"expr": "action.note"}}}],
  "acknowledgement": "Assigned to {{draft.owner}}.",
  "ui": {"closePanel": true},
- "emits": {"name": "ticket_assigned", "payload": {"ticket_id": {"expr": "record.id"}}}}
+ "emits": {"name": "ticket_assigned", "payload": {"ticket_no": {"expr": "record.ticket_no"}}}}
 ```
 Effects: `set` (values of the record in view; with `on: {dataStructure}` of an object or of every record that matches `where`), `append` (a new record), `remove`.
 `include: [other actions]` runs them too (same `of`, and the inputs they read). `access` values: `global`, `assigned`, `member`, `agent:<id>`.

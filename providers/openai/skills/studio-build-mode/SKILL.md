@@ -205,7 +205,7 @@ Rules:
 ### 3. Create session
 
 ```
-studio_create_session(collection_id="<ready collection id>", title="Annual Client Review")
+studio_create_session(collection_id="{ready collection id}", title="Annual Client Review")
 → save the returned session_id for all subsequent calls
 ```
 If it returns an error about the collection, go back to step 0. Do not work around it.
@@ -247,7 +247,7 @@ If they did not mention it, skip this step and do not bring it up.
 ### 5d. Fill the original PDF (when the source is a fillable PDF)
 
 If the form was built from a fillable PDF (an AcroForm) in the collection, or the user wants the client's answers in the original PDF, follow the
-**pdf-mapping** skill now that the fields exist: it maps each question to a box of the PDF, so "Download your copy"
+**pdf-mapping** skill now that the fields exist: it maps each question to a box of the PDF, so the client's copy
 is that PDF, filled in. The PDF must already be in a collection (step 0 did that); if it is not, ask the user to upload it to one. Start from the
 `sourceMapping` each extracted field already carries. Put "fills the original PDF: yes/no" in the plan you show at step 2. If the PDF is scanned or
 has no fillable boxes, say so: the copy is then a summary.

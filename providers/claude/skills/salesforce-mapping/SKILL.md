@@ -73,16 +73,16 @@ Ask what they want ONE time, in plain words:
 
 ### E. Show the mapping, then apply
 
-```
 **Salesforce mapping** (write-back: manual — the sender clicks Sync after the client submits)
-| Question (key)        | Reads                  | Writes back to          | Approval        |
-|-----------------------|------------------------|-------------------------|-----------------|
-| First name (first_name)| Contact.FirstName     | —                       |                 |
-| Mobile (mobile)       | Contact.MobilePhone    | Contact.MobilePhone     | sender          |
-| Job title (title)     | —                      | Contact.Title           | sender          |
-| Annual income (income)| Contact.Income__c      | Contact.Income__c       | admin only      |
+
+| Question (key) | Reads | Writes back to | Approval |
+|---|---|---|---|
+| First name (first_name) | Contact.FirstName | — | |
+| Mobile (mobile) | Contact.MobilePhone | Contact.MobilePhone | sender |
+| Job title (title) | — | Contact.Title | sender |
+| Annual income (income) | Contact.Income__c | Contact.Income__c | admin only |
+
 Not mapped: ssn (secret), signature, joint holder's questions.
-```
 
 Say what you left unmapped and why. When the user agrees, one call:
 
